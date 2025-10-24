@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Shell
+    x:Class="MAUIApp5.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:MAUIApp5.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.BackgroundColor="#0F1722"
+    Shell.FlyoutBackgroundColor="#0B1220"
+    Shell.ForegroundColor="White"
+    Title="My Top 3 Games">
+
+    <!-- 🏠 Flyout Header -->
+    <Shell.FlyoutHeader>
+        <Grid Padding="16" BackgroundColor="#0B1220">
+            <VerticalStackLayout>
+                <Label Text="My Top 3 Games"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       Margin="0,10,0,6"/>
+                <BoxView HeightRequest="1" Color="#222" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- 🎨 Custom item template (with icons + spacing) -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid Padding="0,2">
+                <HorizontalStackLayout Padding="12,8" Spacing="12">
+                    <Image Source="{Binding Icon}"
+                           HeightRequest="22"
+                           WidthRequest="22"
+                           VerticalOptions="Center" />
+                    <Label Text="{Binding Title}"
+                           FontSize="16"
+                           TextColor="White"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- 🎮 Flyout menu entries -->
+    <FlyoutItem Title="League of Legends"
+                Icon="lol.png"
+                FlyoutDisplayOptions="AsSingleItem">
+        <ShellContent
+            Title="League of Legends"
+            ContentTemplate="{DataTemplate pages:LoLPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Red Dead Redemption 2"
+                Icon="rdr2.png"
+                FlyoutDisplayOptions="AsSingleItem">
+        <ShellContent
+            Title="Red Dead Redemption 2"
+            ContentTemplate="{DataTemplate pages:Rdr2Page}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="The Last of Us"
+                Icon="tlu.png"
+                FlyoutDisplayOptions="AsSingleItem">
+        <ShellContent
+            Title="The Last of Us"
+            ContentTemplate="{DataTemplate pages:TluPage}" />
+    </FlyoutItem>
+
+</Shell>

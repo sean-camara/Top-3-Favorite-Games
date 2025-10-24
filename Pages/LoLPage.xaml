@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUIApp5.Pages.LoLPage"
+             Title="League of Legends">
+
+    <ScrollView>
+        <VerticalStackLayout x:Name="MainLayout"
+                             Padding="16"
+                             Spacing="14"
+                             Opacity="0"
+                             TranslationY="20">
+
+            <!-- 🖼 Hero Image Card -->
+            <Border Style="{StaticResource CardBorder}">
+                <Image x:Name="HeroImage"
+                       Source="lol.png"
+                       Aspect="AspectFit"
+                       HeightRequest="240" />
+            </Border>
+
+            <!-- 🧾 Game Title -->
+            <Label Text="League of Legends"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Genre: MOBA · Online Multiplayer"
+                   TextColor="{StaticResource SubTextColor}"
+                   HorizontalOptions="Center" />
+
+            <!-- 📜 About Section -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="About" FontAttributes="Bold" />
+                    <Label Text="League of Legends is a fast-paced, team-based strategy game where two teams of five powerful champions face off to destroy the other's base." />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- 🎥 Buttons -->
+            <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                <Button Text="Watch Trailer"
+                        Clicked="OnWatchTrailerClicked"
+                        WidthRequest="160" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
