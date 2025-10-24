@@ -1,0 +1,21 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# Visual Studio workspace & build files
+.vs/
+*.user
+*.suo
+
+# MAUI platform-specific
+Platforms/Android/bin/
+Platforms/Android/obj/
+Platforms/iOS/bin/
+Platforms/iOS/obj/
+Platforms/Windows/bin/
+Platforms/Windows/obj/
+
+# Temporary files
+*.tmp
+*.log
